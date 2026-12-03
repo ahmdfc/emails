@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Tajawal:wght@400;700&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:#0a0f1e;
+    font-family:'Tajawal',sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  /* ── particles bg ── */
+  canvas#bg{position:fixed;top:0;left:0;z-index:0;pointer-events:none;}
+
+  .wrapper{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:40px;}
+
+  h1{
+    font-family:'Orbitron',sans-serif;
+    color:#7eb8ff;
+    font-size:2rem;
+    letter-spacing:4px;
+    text-shadow:0 0 20px #3a7fff88;
+  }
+
+  .cards{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;}
+
+  /* ── card base ── */
+  .card{
+    width:200px;height:220px;
+    background:linear-gradient(145deg,#111c35,#0d1628);
+    border:1px solid #1e3a6e;
+    border-radius:20px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;
+    cursor:pointer;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%,#1a4fff22,transparent 70%);
+    opacity:0;transition:opacity .3s;
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 16px 40px #0d4fff44;border-color:#3a7fff;}
+  .card:hover::before{opacity:1;}
+
+  .card .icon{font-size:3.2rem;filter:drop-shadow(0 0 10px currentColor);}
+  .card .label{font-size:1.1rem;font-weight:700;color:#a8c8ff;letter-spacing:2px;text-transform:uppercase;}
+
+  /* ── gaming card ── */
+  .card.gaming .icon{color:#4af;}
+  /* ── apps card ── */
+  .card.apps .icon{color:#7289da;filter:drop-shadow(0 0 10px #7289daaa);}
+  /* ── gmail card ── */
+  .card.gmail .icon{color:#ea4335;filter:drop-shadow(0 0 10px #ea433588);}
+
+  /* ── OVERLAY ── */
+  .overlay{
+    display:none;
+    position:fixed;inset:0;z-index:10;
+    background:#00000099;
+    backdrop-filter:blur(6px);
+    align-items:center;justify-content:center;
+  }
+  .overlay.active{display:flex;}
+
+  .panel{
+    background:linear-gradient(145deg,#0d1628,#111c35);
+    border:1px solid #1e3a6e;
+    border-radius:24px;
+    padding:40px 36px 32px;
+    min-width:360px;max-width:480px;width:90%;
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    box-shadow:0 0 60px #0d4fff33;
+  }
+
+  .panel h2{font-family:'Orbitron',sans-serif;color:#7eb8ff;font-size:1.3rem;letter-spacing:3px;}
+  .panel p{color:#8ab0e0;font-size:.95rem;text-align:center;line-height:1.7;}
+
+  .exit-btn{
+    position:absolute;top:16px;left:16px;
+    background:#1e3a6e;border:none;color:#7eb8ff;
+    padding:6px 14px;border-radius:8px;cursor:pointer;
+    font-family:'Tajawal',sans-serif;font-size:.85rem;
+    transition:background .2s;
+  }
+  .exit-btn:hover{background:#2a5099;}
+
+  /* gmail controls */
+  .gmail-form{display:flex;flex-direction:column;gap:14px;width:100%;}
+  .gmail-form input{
+    background:#0a1428;border:1px solid #1e3a6e;color:#cde;
+    padding:10px 14px;border-radius:10px;font-size:.95rem;
+    font-family:'Tajawal',sans-serif;outline:none;transition:border-color .2s;
+    text-align:right;direction:rtl;
+  }
+  .gmail-form input:focus{border-color:#3a7fff;}
+  .gmail-form input::placeholder{color:#3a5a8a;}
+
+  .btn-row{display:flex;gap:10px;width:100%;}
+  .btn{
+    flex:1;padding:10px;border:none;border-radius:10px;
+    font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;
+    cursor:pointer;transition:opacity .2s,transform .15s;
+  }
+  .btn:hover{opacity:.85;transform:scale(1.03);}
+  .btn.save{background:#1a4fff;color:#fff;}
+  .btn.stop{background:#c0392b;color:#fff;}
+
+  .gmail-status{
+    font-size:.85rem;color:#4af;
+    min-height:18px;text-align:center;
+  }
+
+  /* gaming detail */
+  .controller-art{font-size:5rem;filter:drop-shadow(0 0 18px #4affff88);}
+
+  /* apps detail */
+  .discord-art{font-size:5rem;filter:drop-shadow(0 0 18px #7289daaa);}
+
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="wrapper">
+  <h1>DASHBOARD</h1>
+  <div class="cards">
+
+    <!-- GAMING -->
+    <div class="card gaming" onclick="open_panel('gaming')">
+      <div class="icon">🎮</div>
+      <div class="label">Gaming</div>
+    </div>
+
+    <!-- APPS -->
+    <div class="card apps" onclick="open_panel('apps')">
+      <div class="icon">🔵</div>
+      <div class="label">Apps</div>
+    </div>
+
+    <!-- GMAIL -->
+    <div class="card gmail" onclick="open_panel('gmail')">
+      <div class="icon">✉️</div>
+      <div class="label">Gmail</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ PANELS ══════════ -->
+
+<!-- GAMING PANEL -->
+<div class="overlay" id="panel-gaming">
+  <div class="panel">
+    <button class="exit-btn" onclick="close_panel('gaming')">✕ Exit</button>
+    <h2>GAMING</h2>
+    <div class="controller-art">🕹️</div>
+    <p>منصة الجيمنق — Xbox Controller<br/>تحكم كامل بالألعاب والإعدادات</p>
+  </div>
+</div>
+
+<!-- APPS PANEL -->
+<div class="overlay" id="panel-apps">
+  <div class="panel">
+    <button class="exit-btn" onclick="close_panel('apps')">✕ Exit</button>
+    <h2>APPS</h2>
+    <div class="discord-art">🔵</div>
+    <p>Discord — تواصل مع أصحابك<br/>سيرفرات، كول، تشات — كل شي هنا</p>
+  </div>
+</div>
+
+<!-- GMAIL PANEL -->
+<div class="overlay" id="panel-gmail">
+  <div class="panel">
+    <button class="exit-btn" onclick="close_panel('gmail')">✕ Exit</button>
+    <h2>GMAIL</h2>
+    <div style="font-size:3rem">📧</div>
+
+    <div class="gmail-form">
+      <input type="email" id="gmail-input" placeholder="اكتب الإيميل هنا..." />
+      <div class="btn-row">
+        <button class="btn save" onclick="save_gmail()">💾 حفظ / تغيير</button>
+        <button class="btn stop" onclick="stop_gmail()">⛔ إيقاف</button>
+      </div>
+      <div class="gmail-status" id="gmail-status"></div>
+      <div id="gmail-display" style="color:#7eb8ff;font-size:.9rem;text-align:center;min-height:20px;"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── particle canvas ── */
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();window.addEventListener('resize',resize);
+function mkpt(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.5,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:Math.random()};}
+for(let i=0;i<120;i++)pts.push(mkpt());
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(60,120,255,${p.a*.6})`;ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ── panels ── */
+function open_panel(id){document.getElementById('panel-'+id).classList.add('active');}
+function close_panel(id){document.getElementById('panel-'+id).classList.remove('active');}
+
+/* close on backdrop click */
+document.querySelectorAll('.overlay').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('active');});
+});
+
+/* ── gmail logic ── */
+let gmail_active=false,gmail_addr='';
+
+function save_gmail(){
+  const val=document.getElementById('gmail-input').value.trim();
+  if(!val||!val.includes('@')){
+    set_status('❌ إيميل غير صحيح','#e74c3c');return;
+  }
+  gmail_addr=val;
+  gmail_active=true;
+  document.getElementById('gmail-input').value='';
+  document.getElementById('gmail-display').textContent='📬 '+gmail_addr;
+  set_status('✅ تم الحفظ','#2ecc71');
+}
+
+function stop_gmail(){
+  if(!gmail_active&&!gmail_addr){set_status('⚠️ ما في إيميل شغال','#f39c12');return;}
+  gmail_active=false;
+  gmail_addr='';
+  document.getElementById('gmail-display').textContent='';
+  set_status('⛔ تم الإيقاف','#e74c3c');
+}
+
+function set_status(msg,color){
+  const el=document.getElementById('gmail-status');
+  el.textContent=msg;el.style.color=color;
+  setTimeout(()=>{el.textContent='';},3000);
+}
+</script>
+</body>
+                                                                     </html>
