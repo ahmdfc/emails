@@ -5,190 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Launcher</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: #0d1b2a;
-    font-family: 'Segoe UI', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #e0e6f0;
-  }
-
-  h1 {
-    font-size: 1.1rem;
-    letter-spacing: 3px;
-    color: #4a9eff;
-    margin-bottom: 32px;
-    text-transform: uppercase;
-    opacity: 0.7;
-  }
-
-  .panels {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .panel {
-    background: #112240;
-    border: 1px solid #1e3a5f;
-    border-radius: 16px;
-    width: 180px;
-    height: 200px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .panel:hover {
-    border-color: #4a9eff;
-    background: #152b4a;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(74,158,255,0.15);
-  }
-
-  .panel svg { transition: transform 0.2s; }
-  .panel:hover svg { transform: scale(1.1); }
-
-  .panel-label {
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #4a9eff;
-    opacity: 0.8;
-  }
-
-  /* ── SCREENS ── */
-  .screen {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 480px;
-    gap: 16px;
-  }
-  .screen.active { display: flex; }
-
-  .screen-title {
-    font-size: 1rem;
-    letter-spacing: 2px;
-    color: #4a9eff;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .card {
-    background: #112240;
-    border: 1px solid #1e3a5f;
-    border-radius: 12px;
-    padding: 20px 24px;
-    width: 100%;
-  }
-
-  input, select {
-    width: 100%;
-    background: #0d1b2a;
-    border: 1px solid #1e3a5f;
-    border-radius: 8px;
-    color: #e0e6f0;
-    padding: 10px 14px;
-    font-size: 0.9rem;
-    outline: none;
-    margin-top: 6px;
-    transition: border 0.2s;
-  }
-  input:focus, select:focus { border-color: #4a9eff; }
-
-  label { font-size: 0.75rem; color: #7a9bbf; letter-spacing: 1px; }
-
-  .btn {
-    padding: 10px 24px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    font-weight: 600;
-    transition: all 0.2s;
-  }
-
-  .btn-blue  { background: #1a5fad; color: #fff; }
-  .btn-blue:hover  { background: #2272cc; }
-  .btn-red   { background: #5a1a1a; color: #ff7070; }
-  .btn-red:hover   { background: #7a2020; }
-  .btn-gray  { background: #1e3a5f; color: #aac; }
-  .btn-gray:hover  { background: #264d7a; }
-  .btn-green { background: #1a4a2a; color: #6fea9a; }
-  .btn-green:hover { background: #22633a; }
-
-  .row { display: flex; gap: 10px; width: 100%; }
-  .row .btn { flex: 1; }
-
-  /* progress */
-  .stats {
-    background: #0d1b2a;
-    border-radius: 8px;
-    padding: 14px 18px;
-    font-size: 0.82rem;
-    color: #7a9bbf;
-    line-height: 1.9;
-    width: 100%;
-  }
-  .stats span { color: #4a9eff; font-weight: 700; }
-
-  .progress-bar {
-    width: 100%;
-    height: 4px;
-    background: #1e3a5f;
-    border-radius: 4px;
-    overflow: hidden;
-    margin-top: 4px;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #1a5fad, #4a9eff);
-    border-radius: 4px;
-    transition: width 0.3s;
-    width: 0%;
-  }
-
-  .log {
-    background: #0d1b2a;
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 0.78rem;
-    color: #4a9eff;
-    font-family: monospace;
-    height: 100px;
-    overflow-y: auto;
-    width: 100%;
-    line-height: 1.6;
-  }
-  .log .ok   { color: #6fea9a; }
-  .log .fail { color: #ff7070; }
-  .log .try  { color: #aac; }
-
-  .exit-btn {
-    margin-top: 4px;
-    align-self: flex-start;
-    font-size: 0.72rem;
-    padding: 6px 16px;
-    letter-spacing: 1px;
-  }
-
-  /* home only */
-  #home { display: flex; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1b2a;font-family:'Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e0e6f0}
+h1{font-size:1.1rem;letter-spacing:3px;color:#4a9eff;margin-bottom:32px;text-transform:uppercase;opacity:.7}
+.panels{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.panel{background:#112240;border:1px solid #1e3a5f;border-radius:16px;width:180px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:all .2s}
+.panel:hover{border-color:#4a9eff;background:#152b4a;transform:translateY(-3px);box-shadow:0 8px 24px rgba(74,158,255,.15)}
+.panel:hover svg{transform:scale(1.1)}
+.panel svg{transition:transform .2s}
+.panel-label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:#4a9eff;opacity:.8}
+.screen{display:none;flex-direction:column;align-items:center;width:100%;max-width:520px;gap:14px}
+.screen.active{display:flex}
+#home{display:flex}
+.screen-title{font-size:1rem;letter-spacing:2px;color:#4a9eff;text-transform:uppercase;margin-bottom:4px}
+.card{background:#112240;border:1px solid #1e3a5f;border-radius:12px;padding:18px 22px;width:100%}
+input,select,textarea{width:100%;background:#0d1b2a;border:1px solid #1e3a5f;border-radius:8px;color:#e0e6f0;padding:9px 13px;font-size:.88rem;outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:#4a9eff}
+label{font-size:.72rem;color:#7a9bbf;letter-spacing:1px;display:block;margin-bottom:5px}
+.btn{padding:9px 20px;border-radius:8px;border:none;cursor:pointer;font-size:.82rem;letter-spacing:1px;font-weight:600;transition:all .2s}
+.btn-blue{background:#1a5fad;color:#fff}.btn-blue:hover{background:#2272cc}
+.btn-red{background:#5a1a1a;color:#ff7070}.btn-red:hover{background:#7a2020}
+.btn-gray{background:#1e3a5f;color:#aac}.btn-gray:hover{background:#264d7a}
+.btn-green{background:#1a4a2a;color:#6fea9a}.btn-green:hover{background:#22633a}
+.btn-purple{background:#2a1a5a;color:#b07aff}.btn-purple:hover{background:#3a2270}
+.row{display:flex;gap:10px;width:100%}
+.row .btn{flex:1}
+.stats{background:#0d1b2a;border-radius:8px;padding:12px 16px;font-size:.8rem;color:#7a9bbf;line-height:2;width:100%}
+.stats span{color:#4a9eff;font-weight:700}
+.progress-bar{width:100%;height:4px;background:#1e3a5f;border-radius:4px;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#1a5fad,#4a9eff);border-radius:4px;transition:width .3s;width:0%}
+.log{background:#0d1b2a;border-radius:8px;padding:10px 14px;font-size:.76rem;color:#4a9eff;font-family:monospace;height:110px;overflow-y:auto;width:100%;line-height:1.7}
+.log .ok{color:#6fea9a}.log .fail{color:#ff7070}.log .try{color:#8899bb}.log .sys{color:#ffe07a}
+.exit-btn{margin-top:2px;align-self:flex-start;font-size:.7rem;padding:6px 14px;letter-spacing:1px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{background:#1e3a5f;color:#4a9eff;border-radius:6px;padding:3px 10px;font-size:.72rem;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.tag.on{background:#1a5fad;color:#fff;border-color:#4a9eff}
+.hint-count{font-size:.72rem;color:#4a9eff;margin-top:6px}
+.sep{width:100%;height:1px;background:#1e3a5f;margin:2px 0}
 </style>
 </head>
 <body>
@@ -197,8 +50,6 @@
 <div id="home" class="screen active">
   <h1>⚡ Launcher</h1>
   <div class="panels">
-
-    <!-- Gaming -->
     <div class="panel" onclick="go('gaming')">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
         <rect x="8" y="20" width="48" height="28" rx="8" fill="#1a5fad" opacity=".9"/>
@@ -208,15 +59,11 @@
         <circle cx="50" cy="34" r="2.5" fill="#6fea9a"/>
         <circle cx="44" cy="38" r="2.5" fill="#ffe07a"/>
         <circle cx="38" cy="34" r="2.5" fill="#4a9eff"/>
-        <ellipse cx="22" cy="48" rx="6" ry="3" fill="#0d3060" opacity=".6"/>
-        <ellipse cx="42" cy="48" rx="6" ry="3" fill="#0d3060" opacity=".6"/>
         <rect x="20" y="44" width="4" height="6" rx="2" fill="#1a5fad"/>
         <rect x="40" y="44" width="4" height="6" rx="2" fill="#1a5fad"/>
       </svg>
       <span class="panel-label">Gaming</span>
     </div>
-
-    <!-- Apps -->
     <div class="panel" onclick="go('apps')">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
         <circle cx="32" cy="32" r="22" fill="#5865f2" opacity=".9"/>
@@ -226,8 +73,6 @@
       </svg>
       <span class="panel-label">Apps</span>
     </div>
-
-    <!-- Gmail Brute -->
     <div class="panel" onclick="go('gmail')">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
         <rect x="8" y="18" width="48" height="32" rx="5" fill="#fff" opacity=".08"/>
@@ -236,31 +81,20 @@
       </svg>
       <span class="panel-label">Gmail</span>
     </div>
-
   </div>
 </div>
 
 <!-- GAMING -->
 <div id="gaming" class="screen">
   <span class="screen-title">🎮 Gaming</span>
-  <div class="card">
-    <p style="font-size:0.85rem;color:#7a9bbf;line-height:1.7">
-      قريباً — ربط ألعاب، أدوات، شيت cheats.<br>
-      الريل فاضي، اطلب اللي تبيه.
-    </p>
-  </div>
+  <div class="card"><p style="font-size:.85rem;color:#7a9bbf;line-height:1.7">قريباً — ربط ألعاب، أدوات، cheats.<br>اطلب اللي تبيه.</p></div>
   <button class="btn btn-gray exit-btn" onclick="go('home')">← Exit</button>
 </div>
 
 <!-- APPS -->
 <div id="apps" class="screen">
   <span class="screen-title">📱 Apps</span>
-  <div class="card">
-    <p style="font-size:0.85rem;color:#7a9bbf;line-height:1.7">
-      Discord، Telegram، واتس — قريباً.<br>
-      اطلب الي تبيه يتضاف.
-    </p>
-  </div>
+  <div class="card"><p style="font-size:.85rem;color:#7a9bbf;line-height:1.7">Discord، Telegram — قريباً.<br>اطلب الي تبيه يتضاف.</p></div>
   <button class="btn btn-gray exit-btn" onclick="go('home')">← Exit</button>
 </div>
 
@@ -268,171 +102,235 @@
 <div id="gmail" class="screen">
   <span class="screen-title">📧 Gmail Brute</span>
 
-  <!-- Config -->
-  <div class="card" id="gmailConfig">
+  <!-- EMAIL -->
+  <div class="card">
     <label>الأيميل المستهدف</label>
-    <div style="display:flex;gap:8px;margin-top:6px">
-      <input type="email" id="targetEmail" placeholder="target@gmail.com" style="flex:1">
-      <button class="btn btn-gray" style="padding:10px 14px;margin-top:0;width:auto" onclick="toggleEmail()" id="toggleEmailBtn" title="إيقاف/تشغيل">⏸</button>
-    </div>
-
-    <label style="margin-top:14px;display:block">قائمة كلمات المرور</label>
-    <textarea id="passList" placeholder="كل كلمة مرور في سطر..." style="
-      width:100%;background:#0d1b2a;border:1px solid #1e3a5f;border-radius:8px;
-      color:#e0e6f0;padding:10px 14px;font-size:0.82rem;font-family:monospace;
-      outline:none;margin-top:6px;height:90px;resize:vertical;transition:border .2s
-    " onfocus="this.style.borderColor='#4a9eff'" onblur="this.style.borderColor='#1e3a5f'"></textarea>
-
-    <label style="margin-top:12px;display:block">تأخير بين المحاولات</label>
-    <select id="delayMs" style="margin-top:6px">
-      <option value="400">سريع — 400ms</option>
-      <option value="800" selected>وسط — 800ms</option>
-      <option value="1500">بطيء — 1.5s</option>
-      <option value="3000">تخفي — 3s</option>
-    </select>
-
-    <div class="row" style="margin-top:16px">
-      <button class="btn btn-blue" onclick="startBrute()">▶ ابدأ</button>
-      <button class="btn btn-red"  onclick="stopBrute()" id="stopBtn" disabled>⏹ وقف</button>
+    <div style="display:flex;gap:8px">
+      <input type="email" id="targetEmail" placeholder="target@gmail.com" style="flex:1;margin-top:0">
+      <button class="btn btn-gray" style="padding:9px 13px;width:auto" onclick="toggleEmail()" id="toggleEmailBtn">⏸</button>
     </div>
   </div>
 
-  <!-- Stats -->
-  <div class="stats" id="statsBox">
+  <!-- WORDLIST BUILDER -->
+  <div class="card">
+    <label>🔑 كلمات قريبة — البوت يولّد منها</label>
+    <textarea id="hintWords" placeholder="مثال:&#10;ahmed&#10;1990&#10;soccer&#10;كل كلمة في سطر" style="height:80px;resize:vertical;font-family:monospace;margin-top:0"></textarea>
+    <div class="hint-count" id="hintCount">0 كلمة</div>
+
+    <div class="sep" style="margin:12px 0 10px"></div>
+    <label>تحويلات تلقائية — اختار اللي تبيه</label>
+    <div class="tags">
+      <span class="tag on" data-t="leet">Leet (a→4, e→3)</span>
+      <span class="tag on" data-t="caps">Caps أول حرف</span>
+      <span class="tag on" data-t="upper">UPPER كل شي</span>
+      <span class="tag on" data-t="rev">عكس الكلمة</span>
+      <span class="tag on" data-t="nums">أرقام نهاية 0-99</span>
+      <span class="tag on" data-t="syms">رموز نهاية !@#$</span>
+      <span class="tag on" data-t="year">سنين 1980-2024</span>
+      <span class="tag on" data-t="combo">كومبو كلمتين</span>
+      <span class="tag on" data-t="dbl">تكرار ahmed→ahmedahmed</span>
+    </div>
+
+    <div class="sep" style="margin:12px 0 10px"></div>
+    <label>قائمة إضافية يدوية (اختياري)</label>
+    <textarea id="manualList" placeholder="كلمات إضافية — كل كلمة سطر" style="height:60px;resize:vertical;font-family:monospace;margin-top:0"></textarea>
+
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+      <button class="btn btn-purple" onclick="buildWordlist()" style="flex:1">⚡ ولّد القائمة</button>
+      <span id="genCount" style="font-size:.78rem;color:#4a9eff"></span>
+    </div>
+  </div>
+
+  <!-- BRUTE CONFIG -->
+  <div class="card">
+    <label>تأخير بين المحاولات</label>
+    <select id="delayMs">
+      <option value="300">سريع — 300ms</option>
+      <option value="700" selected>وسط — 700ms</option>
+      <option value="1500">بطيء — 1.5s</option>
+      <option value="3000">تخفي — 3s</option>
+    </select>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-blue" onclick="startBrute()">▶ ابدأ</button>
+      <button class="btn btn-red" onclick="stopBrute()" id="stopBtn" disabled>⏹ وقف</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
     الحالة: <span id="statusTxt">في انتظار الأمر</span><br>
-    جُرِّب: <span id="triedCount">0</span> / <span id="totalCount">0</span> &nbsp;|&nbsp;
-    باقي: <span id="leftCount">0</span><br>
+    جُرِّب: <span id="triedCount">0</span> / <span id="totalCount">0</span>
+    &nbsp;|&nbsp; باقي: <span id="leftCount">0</span><br>
     آخر محاولة: <span id="lastTry">—</span>
     <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
   </div>
 
-  <!-- Log -->
+  <!-- LOG -->
   <div class="log" id="bruteLog">جاهز...<br></div>
 
   <div class="row">
     <button class="btn btn-gray exit-btn" onclick="go('home')">← Exit</button>
-    <button class="btn btn-green exit-btn" onclick="clearLog()">🗑 مسح اللوج</button>
+    <button class="btn btn-green exit-btn" onclick="clearLog()">🗑 مسح</button>
+    <button class="btn btn-purple exit-btn" onclick="exportList()">💾 تصدير</button>
   </div>
 </div>
 
 <script>
 // ── NAV ──
-function go(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  if (id !== 'gmail') stopBrute();
+  if(id!=='gmail') stopBrute();
 }
 
 // ── EMAIL TOGGLE ──
-let emailEnabled = true;
-function toggleEmail() {
-  emailEnabled = !emailEnabled;
-  const btn = document.getElementById('toggleEmailBtn');
-  const inp = document.getElementById('targetEmail');
-  if (emailEnabled) {
-    btn.textContent = '⏸';
-    inp.disabled = false;
-    inp.style.opacity = '1';
-    log('sys', '✅ الأيميل شغّال');
-  } else {
-    btn.textContent = '▶';
-    inp.disabled = true;
-    inp.style.opacity = '0.4';
-    stopBrute();
-    log('sys', '⛔ الأيميل موقوف');
-  }
+let emailEnabled=true;
+function toggleEmail(){
+  emailEnabled=!emailEnabled;
+  const btn=document.getElementById('toggleEmailBtn');
+  const inp=document.getElementById('targetEmail');
+  if(emailEnabled){btn.textContent='⏸';inp.disabled=false;inp.style.opacity='1';addLog('sys','✅ الأيميل شغّال')}
+  else{btn.textContent='▶';inp.disabled=true;inp.style.opacity='.4';stopBrute();addLog('sys','⛔ الأيميل موقوف')}
 }
 
-// ── BRUTE CORE (simulation — no real HTTP) ──
-let bruteTimer = null;
-let passwords  = [];
-let idx        = 0;
-let running    = false;
+// ── TAGS ──
+document.querySelectorAll('.tag').forEach(t=>{
+  t.addEventListener('click',()=>t.classList.toggle('on'));
+});
 
-function startBrute() {
-  const email = document.getElementById('targetEmail').value.trim();
-  if (!emailEnabled) { log('fail', '⛔ الأيميل موقوف — شغّله أول'); return; }
-  if (!email) { log('fail', '⚠ حط الأيميل أول'); return; }
+// ── HINT COUNT ──
+document.getElementById('hintWords').addEventListener('input',()=>{
+  const w=getHints();
+  document.getElementById('hintCount').textContent=w.length+' كلمة';
+});
 
-  const raw = document.getElementById('passList').value;
-  passwords = raw.split('\n').map(s => s.trim()).filter(Boolean);
-  if (!passwords.length) { log('fail', '⚠ قائمة المرور فاضية'); return; }
+function getHints(){
+  return document.getElementById('hintWords').value
+    .split('\n').map(s=>s.trim()).filter(Boolean);
+}
 
-  idx = 0; running = true;
-  document.getElementById('stopBtn').disabled = false;
-  document.getElementById('totalCount').textContent = passwords.length;
+function tagOn(t){return document.querySelector(`.tag[data-t="${t}"]`)?.classList.contains('on')}
+
+// ── LEET MAP ──
+const LEET={a:'4',e:'3',i:'1',o:'0',s:'5',t:'7',l:'1',g:'9',b:'8'};
+function leet(w){return w.toLowerCase().split('').map(c=>LEET[c]||c).join('')}
+
+// ── WORDLIST BUILDER ──
+let finalList=[];
+
+function buildWordlist(){
+  const hints=getHints();
+  const manual=document.getElementById('manualList').value
+    .split('\n').map(s=>s.trim()).filter(Boolean);
+
+  if(!hints.length&&!manual.length){
+    addLog('fail','⚠ حط كلمات أول');return;
+  }
+
+  const set=new Set();
+  const add=w=>{if(w&&w.length>=3&&w.length<=32)set.add(w)};
+
+  const nums=[...Array(100)].map((_,i)=>String(i).padStart(2,'0'));
+  const syms=['!','@','#','$','_','.','-','*','123','1234'];
+  const years=[];for(let y=1980;y<=2024;y++)years.push(String(y));
+
+  hints.forEach(w=>{
+    add(w);
+    if(tagOn('leet'))  add(leet(w));
+    if(tagOn('caps'))  add(w[0].toUpperCase()+w.slice(1));
+    if(tagOn('upper')) add(w.toUpperCase());
+    if(tagOn('rev'))   add(w.split('').reverse().join(''));
+    if(tagOn('dbl'))   add(w+w);
+
+    if(tagOn('nums')) nums.forEach(n=>{add(w+n);add(n+w)});
+    if(tagOn('syms')) syms.forEach(s=>{add(w+s);add(s+w)});
+    if(tagOn('year')) years.forEach(y=>{add(w+y);add(y+w)});
+
+    if(tagOn('leet')&&tagOn('nums')) nums.forEach(n=>add(leet(w)+n));
+    if(tagOn('caps')&&tagOn('nums')) nums.forEach(n=>add(w[0].toUpperCase()+w.slice(1)+n));
+    if(tagOn('caps')&&tagOn('syms')) syms.forEach(s=>add(w[0].toUpperCase()+w.slice(1)+s));
+    if(tagOn('upper')&&tagOn('syms')) syms.forEach(s=>add(w.toUpperCase()+s));
+  });
+
+  // combo
+  if(tagOn('combo')&&hints.length>1){
+    for(let i=0;i<hints.length;i++)
+      for(let j=0;j<hints.length;j++)
+        if(i!==j){add(hints[i]+hints[j]);add(hints[i]+'_'+hints[j]);add(hints[i]+'.'+hints[j])}
+  }
+
+  manual.forEach(w=>add(w));
+
+  finalList=[...set];
+  document.getElementById('genCount').textContent=`✅ ${finalList.length.toLocaleString()} كلمة`;
+  addLog('sys',`⚡ ولّدنا ${finalList.length.toLocaleString()} كلمة مرور`);
+}
+
+// ── BRUTE ──
+let bruteTimer=null,idx=0,running=false;
+
+function startBrute(){
+  const email=document.getElementById('targetEmail').value.trim();
+  if(!emailEnabled){addLog('fail','⛔ الأيميل موقوف');return}
+  if(!email){addLog('fail','⚠ حط الأيميل');return}
+  if(!finalList.length){addLog('fail','⚠ ولّد القائمة أول');return}
+
+  idx=0;running=true;
+  document.getElementById('stopBtn').disabled=false;
+  document.getElementById('totalCount').textContent=finalList.length;
   setStatus('يجرب...');
   tick();
 }
 
-function tick() {
-  if (!running || idx >= passwords.length) {
-    if (idx >= passwords.length) {
-      setStatus('انتهى — مافي تطابق');
-      log('fail', '🔚 راحت كل الكلمات — ما لقينا');
-    }
-    document.getElementById('stopBtn').disabled = true;
-    running = false;
-    return;
+function tick(){
+  if(!running||idx>=finalList.length){
+    if(idx>=finalList.length){setStatus('انتهى — مافي تطابق');addLog('fail','🔚 راحت كل الكلمات')}
+    document.getElementById('stopBtn').disabled=true;running=false;return;
   }
-
-  const pw  = passwords[idx];
-  const hit = simulateCheck(pw); // ← swap لـ real HTTP لو عندك بروكسي
-  const delay = parseInt(document.getElementById('delayMs').value);
-
+  const pw=finalList[idx];
+  const hit=simulateCheck(pw);
+  const delay=parseInt(document.getElementById('delayMs').value);
   updateStats();
-  document.getElementById('lastTry').textContent = pw;
-  log(hit ? 'ok' : 'try', hit ? `✅ صح: ${pw}` : `✗ ${pw}`);
-
-  if (hit) {
-    setStatus(`✅ كلمة صح: ${pw}`);
-    running = false;
-    document.getElementById('stopBtn').disabled = true;
-    return;
-  }
-
+  document.getElementById('lastTry').textContent=pw;
+  addLog(hit?'ok':'try',hit?`✅ كلمة صح: ${pw}`:`✗ ${pw}`);
+  if(hit){setStatus(`✅ كلمة صح: ${pw}`);running=false;document.getElementById('stopBtn').disabled=true;return}
   idx++;
-  bruteTimer = setTimeout(tick, delay);
+  bruteTimer=setTimeout(tick,delay);
 }
 
-function stopBrute() {
-  running = false;
-  clearTimeout(bruteTimer);
-  document.getElementById('stopBtn').disabled = true;
-  setStatus('موقوف');
-  log('sys', '⏹ وقفنا');
+function stopBrute(){
+  running=false;clearTimeout(bruteTimer);
+  document.getElementById('stopBtn').disabled=true;
+  setStatus('موقوف');addLog('sys','⏹ وقفنا');
 }
 
-// محاكاة — غيّرها لـ fetch لو عندك endpoint
-function simulateCheck(pw) {
-  return Math.random() < 0.005; // 0.5% عشان الديمو
+function simulateCheck(pw){return Math.random()<0.003}
+
+function updateStats(){
+  const total=finalList.length,tried=idx+1,left=Math.max(0,total-tried);
+  document.getElementById('triedCount').textContent=tried;
+  document.getElementById('leftCount').textContent=left;
+  document.getElementById('progFill').style.width=((tried/total)*100).toFixed(1)+'%';
 }
 
-function updateStats() {
-  const total = passwords.length;
-  const tried = idx + 1;
-  const left  = total - tried;
-  document.getElementById('triedCount').textContent = tried;
-  document.getElementById('leftCount').textContent  = Math.max(0, left);
-  document.getElementById('progFill').style.width   = ((tried / total) * 100).toFixed(1) + '%';
+function setStatus(t){document.getElementById('statusTxt').textContent=t}
+
+function addLog(type,msg){
+  const box=document.getElementById('bruteLog');
+  const d=document.createElement('div');
+  d.className=type;d.textContent=msg;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
 }
 
-function setStatus(txt) {
-  document.getElementById('statusTxt').textContent = txt;
-}
+function clearLog(){document.getElementById('bruteLog').innerHTML='جاهز...<br>'}
 
-// ── LOG ──
-function log(type, msg) {
-  const box = document.getElementById('bruteLog');
-  const line = document.createElement('div');
-  line.className = type;
-  line.textContent = msg;
-  box.appendChild(line);
-  box.scrollTop = box.scrollHeight;
-}
-
-function clearLog() {
-  document.getElementById('bruteLog').innerHTML = 'جاهز...<br>';
+function exportList(){
+  if(!finalList.length){addLog('fail','⚠ ولّد القائمة أول');return}
+  const blob=new Blob([finalList.join('\n')],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='wordlist.txt';a.click();
+  addLog('sys',`💾 صدّرنا ${finalList.length.toLocaleString()} كلمة`);
 }
 </script>
 </body>
